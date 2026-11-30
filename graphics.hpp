@@ -2,9 +2,15 @@
 #define GRAPHICS_H
 
 #include <Windows.h>
+#include <cstdint>
+
+const UINT SPECTROGRAM_WIDTH = 330;
+const UINT SPECTROGRAM_HEIGHT = 206;
 
 bool InitGraphics(HWND hWnd);
 void CleanupGraphics();
+void ResizeGraphics(UINT width, UINT height);
 void RenderFrame();
+void PushSpectrumColumn(const uint8_t *bins);
 
 #endif  /* GRAPHICS_H */

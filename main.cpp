@@ -84,6 +84,11 @@ LRESULT CALLBACK WindowProc(
             ValidateRect(hWnd, NULL);
             return 0;
         }
+        case WM_SIZE: {
+            ResizeGraphics(LOWORD(lParam), HIWORD(lParam));
+            InvalidateRect(hWnd, NULL, FALSE);
+            return 0;
+        }
         default: {
             break;
         }
