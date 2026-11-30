@@ -1,5 +1,6 @@
 #include "graphics.hpp"
 #include "audio.hpp"
+#include "dsp.hpp"
 
 #define WIN32_LEAN_AND_MEAN
 #include <Windows.h>
@@ -51,6 +52,7 @@ int WINAPI wWinMain(
     if(!InitGraphics(hWnd) || !InitAudio()) {
         return 1;
     }
+    InitDSP();
 
     ShowWindow(hWnd, nCmdShow);
     UpdateWindow(hWnd);
@@ -65,19 +67,9 @@ int WINAPI wWinMain(
 
         if (waitResult == WAIT_OBJECT_0) {
             if (ReadAudioSamples(audioSamples)) {
-                float peak = 0.0f;
-                for (size_t i = 0; i < DFT_WINDOW_SIZE; ++i) {
-                    float a = audioSamples[i] < 0.0f ? -audioSamples[i] : audioSamples[i];
-                    if (a > peak) peak = a;
-                }
-                uint16_t val = static_cast<uint16_t>(peak * 511.0f);
-                if (val > 511) val = 511;
-
-                uint16_t debugBins[SPECTROGRAM_HEIGHT];
-                for (size_t i = 0; i < SPECTROGRAM_HEIGHT; ++i) {
-                    debugBins[i] = val;
-                }
-                PushSpectrumColumn(debugBins);
+                uint16_t bins[SPECTROGRAM_HEIGHT];
+                ComputeSpectrum(audioSamples, bins);
+                PushSpectrumColumn(bins);
             } else {
                 PushSpectrumColumn(emptyBins);
             }
