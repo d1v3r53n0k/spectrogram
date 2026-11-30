@@ -11,6 +11,6 @@ bool InitGraphics(HWND hWnd);
 void CleanupGraphics();
 void ResizeGraphics(UINT width, UINT height);
 void RenderFrame();
-void PushSpectrumColumn(const uint8_t *bins);
+void PushSpectrumColumn(const uint16_t *bins);
 
 #endif  /* GRAPHICS_H */

@@ -1,4 +1,5 @@
 #include "graphics.hpp"
+#include "audio.hpp"
 
 #define WIN32_LEAN_AND_MEAN
 #include <Windows.h>
@@ -47,19 +48,57 @@ int WINAPI wWinMain(
         return 1;
     }
 
-    if(!InitGraphics(hWnd)) {
+    if(!InitGraphics(hWnd) || !InitAudio()) {
         return 1;
     }
 
     ShowWindow(hWnd, nCmdShow);
     UpdateWindow(hWnd);
 
-    MSG msg = {0};
-    while (GetMessage(&msg, NULL, 0, 0) > 0) {
-        TranslateMessage(&msg);
-        DispatchMessage(&msg);
+    HANDLE hAudioEvent = GetAudioEventHandle();
+    float audioSamples[DFT_WINDOW_SIZE] = {0.0f};
+    uint16_t emptyBins[SPECTROGRAM_HEIGHT] = {0};
+
+    bool running = true;
+    while (running) {
+        DWORD waitResult = MsgWaitForMultipleObjects(1, &hAudioEvent, FALSE, 16, QS_ALLINPUT);
+
+        if (waitResult == WAIT_OBJECT_0) {
+            if (ReadAudioSamples(audioSamples)) {
+                float peak = 0.0f;
+                for (size_t i = 0; i < DFT_WINDOW_SIZE; ++i) {
+                    float a = audioSamples[i] < 0.0f ? -audioSamples[i] : audioSamples[i];
+                    if (a > peak) peak = a;
+                }
+                uint16_t val = static_cast<uint16_t>(peak * 511.0f);
+                if (val > 511) val = 511;
+
+                uint16_t debugBins[SPECTROGRAM_HEIGHT];
+                for (size_t i = 0; i < SPECTROGRAM_HEIGHT; ++i) {
+                    debugBins[i] = val;
+                }
+                PushSpectrumColumn(debugBins);
+            } else {
+                PushSpectrumColumn(emptyBins);
+            }
+            RenderFrame();
+        } else if (waitResult == WAIT_TIMEOUT) {
+            PushSpectrumColumn(emptyBins);
+            RenderFrame();
+        }
+
+        MSG msg = {0};
+        while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE)) {
+            if (msg.message == WM_QUIT) {
+                running = false;
+                break;
+            }
+            TranslateMessage(&msg);
+            DispatchMessage(&msg);
+        }
     }
 
+    CleanupAudio();
     CleanupGraphics();
 
     return 0;

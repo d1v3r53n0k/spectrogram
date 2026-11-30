@@ -151,7 +151,7 @@ void ResizeGraphics(UINT width, UINT height) {
     g_pRenderTarget->Resize(D2D1::SizeU(width, height));
 }
 
-void PushSpectrumColumn(const uint8_t *bins) {
+void PushSpectrumColumn(const uint16_t *bins) {
     for (UINT y = 0; y < SPECTROGRAM_HEIGHT; y++) {
         std::memmove(
             &g_pixels[y][0],
