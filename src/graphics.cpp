@@ -148,7 +148,9 @@ void CleanupGraphics() {
 }
 
 void ResizeGraphics(UINT width, UINT height) {
-    g_pRenderTarget->Resize(D2D1::SizeU(width, height));
+    if (g_pRenderTarget) {
+        g_pRenderTarget->Resize(D2D1::SizeU(width, height));
+    }
 }
 
 void PushSpectrumColumn(const uint16_t *bins) {
@@ -172,6 +174,10 @@ void PushSpectrumColumn(const uint16_t *bins) {
 }
 
 void RenderFrame() {
+    if (!g_pRenderTarget) {
+        return;
+    }
+    
     g_pRenderTarget->BeginDraw();
     g_pRenderTarget->Clear(D2D1::ColorF(1.0, 1.0, 1.0));
 
