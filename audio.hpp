@@ -4,7 +4,7 @@
 #include <Windows.h>
 #include <cstddef>
 
-const size_t DFT_WINDOW_SIZE = 410;
+const size_t DFT_WINDOW_SIZE = 480;
 
 bool InitAudio();
 void CleanupAudio();

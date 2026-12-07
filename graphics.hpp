@@ -4,8 +4,8 @@
 #include <Windows.h>
 #include <cstdint>
 
-const UINT SPECTROGRAM_WIDTH = 330;
-const UINT SPECTROGRAM_HEIGHT = 206;
+const UINT SPECTROGRAM_WIDTH = 386;
+const UINT SPECTROGRAM_HEIGHT = 241;
 
 bool InitGraphics(HWND hWnd);
 void CleanupGraphics();
