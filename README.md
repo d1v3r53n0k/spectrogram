@@ -2,6 +2,8 @@
 
 Приложение под Windows для визуализации частотного спектра звука системы в реальном времени.
 
+<video controls src="https://github.com/d1v3r53n0k/spectrogram/blob/main/docs/demo.mp4?raw=true" title="Demo"></video>
+
 ## Основные возможности
 
 + Захват системного звука с помощью `WASAPI` Loopback
