@@ -1,5 +1,8 @@
 # Audio Spectrogram
 
+![C++](https://img.shields.io/badge/Language-C%2B%2B-00599C)
+![Windows](https://img.shields.io/badge/Platform-Windows-0078D6)
+
 Приложение под Windows для визуализации частотного спектра звука системы в реальном времени.
 
 https://github.com/user-attachments/assets/b396b51b-e56b-40cf-a50a-19d2407af583
